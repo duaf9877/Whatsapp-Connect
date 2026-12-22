@@ -16,14 +16,14 @@ To use the real Assignment 3 backend, start it with `SIMULATE_API_KEY` set, then
 
 ## Deploy to Vercel
 1. Import the GitHub repository and set **Root Directory** to `web`.
-2. Choose the `assignment-4-security` branch as the production branch (or merge it into `main` first).
+2. Keep `main` as the production branch. It holds the hardened version.
 3. Add the environment variable `SESSION_SECRET` (32+ random characters).
 
 ## Before and after
 | Branch | Contents |
 |---|---|
-| `main` | Baseline with deliberate mistakes. Do not deploy it with real data. |
-| `assignment-4-security` | The hardened version |
+| `baseline` | First version, with deliberate mistakes. Do not deploy it with real data. |
+| `main`, `assignment-4-security` | The hardened version |
 
 | Protection | File |
 |---|---|
