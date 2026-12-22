@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import type { Message } from "@/lib/store";
+import type { MessageDTO } from "@/lib/dal";
 
-export default function Console({ shopId, initial }: { shopId: string; initial: Message[] }) {
+export default function Console({ initial }: { initial: MessageDTO[] }) {
   const [messages, setMessages] = useState(initial);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
@@ -11,8 +11,8 @@ export default function Console({ shopId, initial }: { shopId: string; initial: 
     e.preventDefault();
     const res = await fetch("/api/message", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": process.env.NEXT_PUBLIC_ASSISTANT_KEY! },
-      body: JSON.stringify({ shopId, text }),
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
     });
     const data = await res.json();
     if (!res.ok) return setError(data.error);
@@ -26,8 +26,7 @@ export default function Console({ shopId, initial }: { shopId: string; initial: 
       <h2>Messages</h2>
       <div className="log">
         {messages.map((m) => (
-          <div key={m.id} className={`msg ${m.from}`}
-            dangerouslySetInnerHTML={{ __html: m.text.replace(/\n/g, "<br>") }} />
+          <div key={m.id} className={`msg ${m.from}`}>{m.text}</div>
         ))}
       </div>
       <form onSubmit={send}>

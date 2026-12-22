@@ -2,6 +2,7 @@
   GET/POST /webhook   <- WhatsApp Cloud API
   POST     /simulate  <- local testing without WhatsApp: {"user":"923001234567","text":"..."}
 """
+import hmac
 import traceback
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
@@ -65,5 +66,7 @@ async def webhook(req: Request, bg: BackgroundTasks):
 
 @app.post("/simulate")
 async def simulate(req: Request):
+    if config.SIMULATE_KEY and not hmac.compare_digest(req.headers.get("x-api-key", "").encode(), config.SIMULATE_KEY.encode()):
+        raise HTTPException(401)
     b = await req.json()
     return {"reply": process(b["user"], b.get("id", ""), b["text"])}

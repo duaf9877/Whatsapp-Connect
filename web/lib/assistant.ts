@@ -1,3 +1,5 @@
+import "server-only";
+
 // Talks to the Assignment 3 FastAPI backend. Without ASSISTANT_API_URL a small demo reply is used,
 // so the console can be deployed on its own.
 export async function askAssistant(whatsapp: string, text: string): Promise<string> {
@@ -5,7 +7,7 @@ export async function askAssistant(whatsapp: string, text: string): Promise<stri
   if (!url) return demoReply(text);
   const res = await fetch(`${url}/simulate`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "x-api-key": process.env.ASSISTANT_API_KEY ?? "" },
     body: JSON.stringify({ user: whatsapp, text }),
     cache: "no-store",
   });

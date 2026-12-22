@@ -30,3 +30,6 @@ app/speech.py     STT / TTS     app/whatsapp.py  Cloud API client
 app/i18n.py       Urdu/English reply templates
 tests/            pytest suite
 ```
+
+## Web console (Assignment 4)
+`web/` holds a Next.js console for this backend and its security hardening. See [`web/README.md`](web/README.md).

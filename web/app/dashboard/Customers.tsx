@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import type { Customer } from "@/lib/store";
+import type { CustomerDTO } from "@/lib/dal";
 
-export default function Customers({ customers }: { customers: Customer[] }) {
+export default function Customers({ customers }: { customers: CustomerDTO[] }) {
   const [filter, setFilter] = useState("");
   const rows = customers.filter((c) => c.name.toLowerCase().includes(filter.toLowerCase()));
   return (

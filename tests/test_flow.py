@@ -42,3 +42,10 @@ def test_report():
     say("kharcha 300 rupay", user=u, id="f2")
     r = say("aaj ki report", user=u, id="f3")
     assert "1,800" in r and "300" in r
+
+def test_simulate_key(monkeypatch):
+    from app import config
+    monkeypatch.setattr(config, "SIMULATE_KEY", "k")
+    body = {"user": "923001112222", "text": "aaj ki report"}
+    assert c.post("/simulate", json=body).status_code == 401
+    assert c.post("/simulate", json=body, headers={"x-api-key": "k"}).status_code == 200

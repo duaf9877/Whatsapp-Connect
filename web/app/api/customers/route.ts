@@ -1,12 +1,13 @@
-import { store } from "@/lib/store";
+import { handle, parseBody, requireSameOrigin } from "@/lib/api";
+import { addCustomer, listCustomers, requireSession } from "@/lib/dal";
+import { newCustomer } from "@/lib/schemas";
 
-export async function GET() {
-  return Response.json(store.customers);
-}
+export const GET = () => handle(async () => Response.json(listCustomers(await requireSession())));
 
-export async function POST(req: Request) {
-  const body = await req.json();
-  const customer = { id: `c${store.customers.length + 1}`, balance: 0, ...body };
-  store.customers.push(customer);
-  return Response.json(customer, { status: 201 });
-}
+export const POST = (req: Request) =>
+  handle(async () => {
+    requireSameOrigin(req);
+    const session = await requireSession();
+    const input = await parseBody(req, newCustomer);
+    return Response.json(addCustomer(session, input), { status: 201 });
+  });

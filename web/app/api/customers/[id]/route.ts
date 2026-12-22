@@ -1,8 +1,5 @@
-import { store } from "@/lib/store";
+import { handle } from "@/lib/api";
+import { getCustomer, requireSession } from "@/lib/dal";
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const customer = store.customers.find((c) => c.id === id);
-  if (!customer) return Response.json({ error: "Not found" }, { status: 404 });
-  return Response.json(customer);
-}
+export const GET = (_req: Request, { params }: { params: Promise<{ id: string }> }) =>
+  handle(async () => Response.json(getCustomer(await requireSession(), (await params).id)));

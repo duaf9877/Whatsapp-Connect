@@ -11,5 +11,6 @@ ANTHROPIC_KEY = env("ANTHROPIC_API_KEY")
 LLM_MODEL = env("LLM_MODEL", "claude-sonnet-5-5")
 OPENAI_KEY = env("OPENAI_API_KEY")
 ALLOWED = [x.strip() for x in env("ALLOWED_NUMBERS").split(",") if x.strip()]
+SIMULATE_KEY = env("SIMULATE_API_KEY")  # when set, /simulate requires it in x-api-key
 TZ = "Asia/Karachi"
 PENDING_TTL = 600  # seconds a clarification question stays open
